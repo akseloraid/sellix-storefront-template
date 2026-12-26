@@ -6,7 +6,7 @@ Template storefront untuk toko di [Sellix](https://sellix.id). Kode tampilannya 
 
 ## Menjalankan
 
-Butuh Node.js 22.12 atau lebih baru.
+Butuh Node.js 22.23.4 atau lebih baru.
 
 ```bash
 npm ci

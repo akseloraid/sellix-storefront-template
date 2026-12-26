@@ -10,6 +10,6 @@ const { produk } = Astro.props;
 
 <a href={`/produk/${produk.slug}`} class="group block">
   <div class="aspect-square" style={`background:${produk.warna}`} aria-hidden="true"></div>
-  <h3 class="mt-3 text-sm font-medium group-hover:text-utama">{produk.nama}</h3>
-  <p class="text-sm text-neutral-600">{produk.stok > 0 ? formatRupiah(produk.harga) : "Stok habis"}</p>
+  <h2 class="mt-3 text-sm font-medium group-hover:text-utama">{produk.nama}</h2>
+  <p class="text-sm text-neutral-600">{formatRupiah(produk.harga)}{produk.stok > 0 ? "" : " · Stok habis"}</p>
 </a>

@@ -2,6 +2,7 @@ name: Periksa
 on:
   push:
     branches: [main, draf]
+  pull_request:
 permissions:
   contents: read
 jobs:
