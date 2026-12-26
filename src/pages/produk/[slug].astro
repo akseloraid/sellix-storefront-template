@@ -1,0 +1,19 @@
+---
+import Dasar from "../../layouts/Dasar.astro";
+import { ambilProdukSlug, formatRupiah } from "../../sellix/data";
+
+const produk = await ambilProdukSlug(Astro.params.slug ?? "");
+if (!produk) return Astro.rewrite("/404");
+---
+
+<Dasar judul={produk.nama}>
+  <div class="grid gap-8 md:grid-cols-2">
+    <div class="aspect-square" style={`background:${produk.warna}`} aria-hidden="true"></div>
+    <div>
+      <h1 class="text-3xl font-semibold tracking-tight">{produk.nama}</h1>
+      <p class="mt-3 text-xl">{formatRupiah(produk.harga)}</p>
+      <p class="mt-1 text-sm text-neutral-600">{produk.stok > 0 ? `Stok ${produk.stok}` : "Stok habis"}</p>
+      <p class="mt-6 leading-7 text-neutral-700">{produk.deskripsi}</p>
+    </div>
+  </div>
+</Dasar>

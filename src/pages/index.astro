@@ -1,0 +1,20 @@
+---
+import Dasar from "../layouts/Dasar.astro";
+import KartuProduk from "../components/KartuProduk.astro";
+import { ambilProduk, ambilToko } from "../sellix/data";
+
+const [toko, produk] = await Promise.all([ambilToko(), ambilProduk(8)]);
+---
+
+<Dasar>
+  <section class="py-12">
+    <h1 class="max-w-2xl text-4xl font-semibold tracking-tight md:text-5xl">{toko.tagline}</h1>
+    <a href="/produk" class="mt-8 inline-block bg-utama px-6 py-3 text-sm font-medium text-white">Lihat produk</a>
+  </section>
+  <section>
+    <h2 class="mb-6 text-xl font-semibold">Produk</h2>
+    <div class="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-4">
+      {produk.map((p) => <KartuProduk produk={p} />)}
+    </div>
+  </section>
+</Dasar>
